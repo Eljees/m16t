@@ -5,34 +5,6 @@ site_url = "https://mbarakaja.github.io/m16t/"
 repo_url = "https://github.com/mbarakaja/m16t"
 docs_dir = "docs"
 site_dir = "site"
-nav = [
-  { "Home" = "index.md" },
-  { "Getting started" = "getting-started.md" },
-  { "How-to" = "how-to.md" },
-  { "Reference" = [
-    "reference/index.md",
-    { "Frontmatter" = "reference/frontmatter.md" },
-    { "Markers" = "reference/markers.md" },
-    { "Documents" = [
-      "reference/documents/index.md",
-      { "PRD" = "reference/documents/prd.md" },
-      { "BRD" = "reference/documents/brd.md" },
-      { "TRD" = "reference/documents/trd.md" },
-      { "ADR" = "reference/documents/adr.md" },
-      { "Amendment" = "reference/documents/amendment.md" },
-      { "Engineering guideline" = "reference/documents/guide-eng.md" },
-      { "Design guideline" = "reference/documents/guide-design.md" },
-    ] },
-  ] },
-  { "Tools" = [
-    "tools/index.md",
-    { "CLI reference" = "tools/cli.md" },
-    { "Language server (LSP)" = "tools/lsp.md" },
-    { "Zensical renderer" = "tools/zensical.md" },
-    { "Python bindings" = "tools/python.md" },
-  ] },
-  { "Releasing" = "releasing.md" },
-]
 
 [project.theme]
 features = [
@@ -44,6 +16,23 @@ features = [
   "navigation.tabs.sticky",
 ]
 
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "material/brightness-auto"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "material/brightness-7"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to system preference"
+
 [project.extra.annotate]
 markdown = ["span[id^='__span']"]
 
@@ -54,6 +43,7 @@ markdown = ["span[id^='__span']"]
 [project.markdown_extensions.footnotes]
 [project.markdown_extensions.md_in_html]
 [project.markdown_extensions.tables]
+[project.markdown_extensions.zensical_m16t]
 
 [project.markdown_extensions.toc]
 permalink = true
