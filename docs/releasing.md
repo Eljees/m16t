@@ -72,3 +72,28 @@ builds are separate. Download, inspect, and attach the tested archives from the
 workflow instead of rebuilding them. The archives and native wheels include
 [THIRD_PARTY_NOTICES.txt](https://github.com/mbarakaja/m16t/blob/HEAD/packages/py.m16t.core/THIRD_PARTY_NOTICES.txt);
 update that inventory when the lockfile changes.
+
+## Update the Homebrew formula
+
+After publishing the GitHub Release, download its two verified macOS archives
+and compute their SHA-256 checksums. Replace `X.Y.Z` with the release version:
+
+```sh
+version=X.Y.Z
+gh release download "v$version" --repo mbarakaja/m16t --pattern "*-macos-*.tar.gz"
+shasum -a 256 "m16t-$version-macos-arm64.tar.gz" "m16t-$version-macos-x86_64.tar.gz"
+```
+
+1. In [`Formula/m16t.rb`](https://github.com/mbarakaja/homebrew-tap/blob/main/Formula/m16t.rb),
+   update the URL and checksum in both the `on_arm` and `on_intel` blocks.
+   Homebrew infers the formula version from the archive filename. Use the
+   published archives; do not rebuild or replace them for the tap.
+2. Publish the formula update to the tap's `main` branch. Check the tap's
+   **Test Homebrew install** workflow. Clean Apple Silicon and Intel runners
+   install the formula, run `brew test`, and verify that both commands are on
+   `PATH` and report the formula version. The workflow also tests upgrades
+   when the previous formula targets a different version.
+
+The workflow verifies the formula; it does not publish it. Homebrew users
+pick up the updated formula with `brew update` and install the new binaries
+with `brew upgrade mbarakaja/tap/m16t`.
