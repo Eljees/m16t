@@ -5,62 +5,62 @@ Markdown specifications, and validating them from the command line.
 
 ## Install
 
-### Homebrew on macOS
+=== "MacOS"
 
-The [m16t tap](https://github.com/mbarakaja/homebrew-tap) installs both the CLI
-and language server on Apple Silicon and Intel Macs:
+    The [m16t tap](https://github.com/mbarakaja/homebrew-tap) installs both the CLI
+    and language server on Apple Silicon and Intel Macs:
 
-```sh
-brew tap mbarakaja/tap
-brew trust --formula mbarakaja/tap/m16t
-brew install mbarakaja/tap/m16t
-```
+    ```sh
+    brew tap mbarakaja/tap
+    brew trust --formula mbarakaja/tap/m16t
+    brew install mbarakaja/tap/m16t
+    ```
 
-Homebrew 7 requires the trust step for third-party formulae. Skip it if your
-older Homebrew version doesn't have `brew trust`.
+    Homebrew 7 requires the trust step for third-party formulae. Skip it if your
+    older Homebrew version doesn't have `brew trust`.
 
-To upgrade both tools:
+    To upgrade both tools:
 
-```sh
-brew update
-brew upgrade mbarakaja/tap/m16t
-```
+    ```sh
+    brew update
+    brew upgrade mbarakaja/tap/m16t
+    ```
 
-### GitHub Releases
+=== "Windows"
 
-Download the `m16t` CLI and `m16t-lsp` language server archive for your platform
-from [GitHub Releases](https://github.com/mbarakaja/m16t/releases), extract it,
-and place both binaries on your `PATH`.
+    Once the package is available in the WinGet community catalog, install the CLI
+    and language server together:
 
-Release targets are Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline), macOS Intel,
-macOS Apple Silicon, and Windows x64.
+    ```powershell
+    winget install --id mbarakaja.m16t --exact --source winget
+    ```
 
-### Install with WinGet on Windows x64
+    Open a new terminal to pick up the `m16t` and `m16t-lsp` aliases. To update both:
 
-Once the package is available in the WinGet community catalog, install the CLI
-and language server together:
+    ```powershell
+    winget upgrade --id mbarakaja.m16t --exact --source winget
+    ```
 
-```powershell
-winget install --id mbarakaja.m16t --exact --source winget
-```
+    If the package is not listed yet, use the Windows ZIP from GitHub Releases when
+    available.
 
-Open a new terminal to pick up the `m16t` and `m16t-lsp` aliases. To update both:
+=== "Github Releases"
 
-```powershell
-winget upgrade --id mbarakaja.m16t --exact --source winget
-```
+    Download the `m16t` CLI and `m16t-lsp` language server archive for your platform
+    from [GitHub Releases](https://github.com/mbarakaja/m16t/releases), extract it,
+    and place both binaries on your `PATH`.
 
-If the package is not listed yet, use the Windows ZIP from GitHub Releases when
-available.
+    Release targets are Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline), macOS Intel,
+    macOS Apple Silicon, and Windows x64.
 
-### Build from source
+=== "Build from Source"
 
-With a stable Rust toolchain:
+    With a stable Rust toolchain:
 
-```sh
-cargo install --locked --path apps/rs.m16t-cli
-cargo install --locked --path apps/rs.m16t-lsp
-```
+    ```sh
+    cargo install --locked --path apps/rs.m16t-cli
+    cargo install --locked --path apps/rs.m16t-lsp
+    ```
 
 ### Verify the installation
 
